@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://8017rsuc1ebf"]
+
+[ext_resource type="PackedScene" uid="uid://b43xg2xj7kgfa" path="res://plant_ge.tscn" id="1_hadqe"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_m6l0f"]
+normal = Vector2(0.0108689, 0.999941)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4i3s4"]
+normal = Vector2(-1, 0)
+distance = 1.43967
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t7ah3"]
+normal = Vector2(0.999911, -0.0133321)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_et312"]
+normal = Vector2(-0.0105257, -0.999945)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(500, 500)
+offset_left = -1.0
+offset_right = 1150.0
+offset_bottom = 650.0
+color = Color(0.250373, 0.643075, 0.830373, 1)
+
+[node name="RigidBody2D" parent="." instance=ExtResource("1_hadqe")]
+position = Vector2(608, 314)
+
+[node name="WorldBound" type="StaticBody2D" parent="."]
+position = Vector2(614, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBound"]
+shape = SubResource("WorldBoundaryShape2D_m6l0f")
+
+[node name="WorldBound2" type="StaticBody2D" parent="."]
+position = Vector2(1152, 337)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBound2"]
+shape = SubResource("WorldBoundaryShape2D_4i3s4")
+
+[node name="WorldBound3" type="StaticBody2D" parent="."]
+position = Vector2(0, 275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBound3"]
+shape = SubResource("WorldBoundaryShape2D_t7ah3")
+
+[node name="WorldBound4" type="StaticBody2D" parent="."]
+position = Vector2(522, 650)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBound4"]
+shape = SubResource("WorldBoundaryShape2D_et312")

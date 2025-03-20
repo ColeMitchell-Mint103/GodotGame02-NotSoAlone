@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://b43xg2xj7kgfa"]
+
+[ext_resource type="Texture2D" uid="uid://c1do8x6rwhnxa" path="res://assets/Plant_ge.png" id="1_ogaig"]
+[ext_resource type="Script" path="res://plant_ge.gd" id="1_vu350"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c5qmp"]
+radius = 97.7394
+
+[node name="RigidBody2D" type="RigidBody2D"]
+gravity_scale = 0.0
+script = ExtResource("1_vu350")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_c5qmp")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D"]
+position = Vector2(2, 4.5)
+scale = Vector2(0.984375, 0.964844)
+texture = ExtResource("1_ogaig")
+
+[node name="Meta_Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="Repro_Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="Meta_Timer" to="." method="_on_meta_timer_timeout"]
+[connection signal="timeout" from="Repro_Timer" to="." method="_on_repro_timer_timeout"]
