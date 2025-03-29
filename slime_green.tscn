@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://du7d8go62kx6y"]
+
+[ext_resource type="Texture2D" uid="uid://c1do8x6rwhnxa" path="res://assets/Plant_ge.png" id="1_d6ytn"]
+[ext_resource type="Script" path="res://slime_green.gd" id="2_q8bij"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2cp3e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_d6ytn")
+}],
+"loop": false,
+"name": &"default",
+"speed": 0.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" groups=["slimes"]]
+sprite_frames = SubResource("SpriteFrames_2cp3e")
+script = ExtResource("2_q8bij")
