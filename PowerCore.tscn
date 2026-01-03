@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://dswtje8yyhxmc"]
+
+[ext_resource type="Texture2D" uid="uid://bpasibp3yco51" path="res://assets/CoreBack.png" id="1_m6cc1"]
+[ext_resource type="SpriteFrames" uid="uid://d3egek8gwy5k6" path="res://CoreAnims.tres" id="2_2uyl4"]
+[ext_resource type="Script" path="res://power_core.gd" id="2_alkey"]
+
+[node name="PowerCore" type="TextureRect"]
+custom_minimum_size = Vector2(128, 128)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+texture = ExtResource("1_m6cc1")
+script = ExtResource("2_alkey")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Core1_Sprite" type="AnimatedSprite2D" parent="Control"]
+sprite_frames = ExtResource("2_2uyl4")
+animation = &"blank"
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

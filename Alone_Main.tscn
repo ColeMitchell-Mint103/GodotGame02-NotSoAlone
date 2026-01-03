@@ -1,0 +1,136 @@
+[gd_scene load_steps=5 format=3 uid="uid://7fep01lbuwj6"]
+
+[ext_resource type="Texture2D" uid="uid://bnfdhy2j3obdg" path="res://assets/BaseMockup2.png" id="1_22d2m"]
+[ext_resource type="Script" path="res://alone_main.gd" id="1_bh2r5"]
+[ext_resource type="PackedScene" uid="uid://bgt7s743ni333" path="res://CoreSocket.tscn" id="3_ow3i2"]
+[ext_resource type="PackedScene" uid="uid://dswtje8yyhxmc" path="res://PowerCore.tscn" id="4_6accc"]
+
+[node name="AloneGame" type="Node2D"]
+script = ExtResource("1_bh2r5")
+
+[node name="BaseBackground" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_22d2m")
+
+[node name="Resource Container" type="VBoxContainer" parent="."]
+offset_left = 951.0
+offset_top = 769.0
+offset_right = 1082.0
+offset_bottom = 809.0
+
+[node name="OxygenPanel" type="PanelContainer" parent="Resource Container"]
+layout_mode = 2
+
+[node name="OxygenRead" type="RichTextLabel" parent="Resource Container/OxygenPanel"]
+clip_contents = false
+layout_mode = 2
+text = "Oxygen: 200.0 kg"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Resource2Panel" type="PanelContainer" parent="Resource Container"]
+layout_mode = 2
+
+[node name="Resource2Read" type="RichTextLabel" parent="Resource Container/Resource2Panel"]
+clip_contents = false
+layout_mode = 2
+text = "Resource2: 15.0 kg"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Resource3Panel" type="PanelContainer" parent="Resource Container"]
+layout_mode = 2
+
+[node name="Resource3Read" type="RichTextLabel" parent="Resource Container/Resource3Panel"]
+clip_contents = false
+layout_mode = 2
+text = "Resource3: 0.0 g"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="ShipCoreContainer" type="GridContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 243.0
+offset_top = 136.0
+offset_right = 503.0
+offset_bottom = 396.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.325, 1.325)
+columns = 2
+
+[node name="Socket1" parent="ShipCoreContainer" instance=ExtResource("3_ow3i2")]
+layout_mode = 2
+
+[node name="PowerCore5" parent="ShipCoreContainer/Socket1" instance=ExtResource("4_6accc")]
+layout_mode = 0
+mouse_default_cursor_shape = 0
+
+[node name="Socket2" parent="ShipCoreContainer" instance=ExtResource("3_ow3i2")]
+layout_mode = 2
+
+[node name="PowerCore7" parent="ShipCoreContainer/Socket2" instance=ExtResource("4_6accc")]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+
+[node name="Socket3" parent="ShipCoreContainer" instance=ExtResource("3_ow3i2")]
+layout_mode = 2
+
+[node name="Socket4" parent="ShipCoreContainer" instance=ExtResource("3_ow3i2")]
+layout_mode = 2
+
+[node name="ReserveCoreContainer" type="GridContainer" parent="."]
+custom_minimum_size = Vector2(296, 1000)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = 101.0
+offset_right = 313.0
+offset_bottom = 1301.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.345, 0.345)
+mouse_default_cursor_shape = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 40
+columns = 2
+
+[node name="PowerCore4" parent="ReserveCoreContainer" instance=ExtResource("4_6accc")]
+layout_mode = 2
+
+[node name="PowerCore5" parent="ReserveCoreContainer" instance=ExtResource("4_6accc")]
+layout_mode = 2
+
+[node name="PowerCore6" parent="ReserveCoreContainer" instance=ExtResource("4_6accc")]
+layout_mode = 2
+
+[node name="Socket4" parent="ReserveCoreContainer" instance=ExtResource("3_ow3i2")]
+layout_mode = 2
+
+[node name="PowerCore7" parent="ReserveCoreContainer/Socket4" instance=ExtResource("4_6accc")]
+layout_mode = 2
+offset_left = 168.0
+offset_top = -168.0
+offset_right = 296.0
+offset_bottom = -40.0
+
+[connection signal="gui_input" from="BaseBackground" to="." method="_on_base_background_gui_input"]
+[connection signal="socket_select" from="ShipCoreContainer/Socket1" to="." method="_on_socket_1_socket_select"]
+[connection signal="socket_select" from="ShipCoreContainer/Socket2" to="." method="_on_socket_1_socket_select"]
+[connection signal="socket_select" from="ShipCoreContainer/Socket3" to="." method="_on_socket_1_socket_select"]
+[connection signal="socket_select" from="ShipCoreContainer/Socket4" to="." method="_on_socket_1_socket_select"]
+[connection signal="gui_input" from="ReserveCoreContainer" to="." method="_on_reserve_core_container_gui_input"]
+[connection signal="socket_select" from="ReserveCoreContainer/Socket4" to="." method="_on_socket_1_socket_select"]
