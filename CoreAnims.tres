@@ -1,0 +1,22 @@
+[gd_resource type="SpriteFrames" load_steps=2 format=3 uid="uid://d3egek8gwy5k6"]
+
+[ext_resource type="Texture2D" uid="uid://dp5pbqa3t7h78" path="res://assets/core1.png" id="1_fe5be"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fe5be")
+}],
+"loop": true,
+"name": &"BasicCore1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"blank",
+"speed": 5.0
+}]

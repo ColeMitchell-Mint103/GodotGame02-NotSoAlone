@@ -1,0 +1,147 @@
+[gd_scene load_steps=6 format=3 uid="uid://clo8dmlxp7p07"]
+
+[ext_resource type="Texture2D" uid="uid://cejuw31gpiced" path="res://icon.svg" id="1_4okud"]
+[ext_resource type="Script" path="res://GAME_SCRIPT.gd" id="1_rqrim"]
+[ext_resource type="PackedScene" uid="uid://du7d8go62kx6y" path="res://slime_green.tscn" id="3_0ybha"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dsbro"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jxlgc"]
+bg_color = Color(0.59921, 0.08268, 0.293623, 1)
+
+[node name="ColorRect" type="ColorRect"]
+custom_minimum_size = Vector2(16.065, 21.725)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.423651, 0.423651, 0.423651, 1)
+script = ExtResource("1_rqrim")
+
+[node name="Reactor" type="Button" parent="."]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 659.0
+offset_bottom = 406.0
+
+[node name="TextureRect" type="TextureRect" parent="Reactor"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("1_4okud")
+expand_mode = 1
+
+[node name="Shop" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -308.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 149.0
+grow_horizontal = 0
+
+[node name="Healthbar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_dsbro")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jxlgc")
+max_value = 1000.0
+value = 500.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="Healthbar"]
+layout_mode = 1
+offset_left = 16.0
+offset_right = 68.0
+offset_bottom = 23.0
+text = "Health"
+
+[node name="Display_One" type="ReferenceRect" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = 58.0
+offset_right = -6.0
+offset_bottom = 188.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Coin" type="Label" parent="Display_One"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Coins:"
+
+[node name="Coin_Num" type="Label" parent="Display_One/Coin"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -12.5
+offset_bottom = 13.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="Power" type="Label" parent="Display_One"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Power Level:"
+
+[node name="Power_Num" type="Label" parent="Display_One/Power"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -162.0
+offset_top = -12.5
+offset_bottom = 13.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="GameTimer" type="Timer" parent="."]
+
+[node name="AnimatedSprite2D" parent="." instance=ExtResource("3_0ybha")]
+position = Vector2(337, 212)
+
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_tick"]
